@@ -73,10 +73,10 @@ It does not require an internet connection, does not send data, and only writes 
 
 ### 3.6 Interface and user experience
 
-- **Two-column layout**: controls on the left, computer information on the right.
+- **Two-column layout**: shutdown controls, computer, disks, and battery on the left; the local network scanner on the right.
 - Centered and grouped content with side margins.
-- **Non-maximizable** and **non-resizable** window.
-- **Dynamic height:** the window grows or shrinks according to the content.
+- **Starts maximized**; the page scrolls if the content is taller than the window.
+- The network scanner box adapts its size to its content (the detected devices).
 - Custom icon embedded in the executable and the window.
 - Automatic language: **Spanish** / **English**.
 - Data refresh on startup and automatically every 5 minutes (the network scan runs only when the button is clicked).

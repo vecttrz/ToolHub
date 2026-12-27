@@ -68,10 +68,10 @@ Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
 
 ### Interface
 
-- **Two-column horizontal layout**: shutdown controls on the **left** and computer/disk/battery information on the **right**.
+- **Two-column horizontal layout**: shutdown controls, computer, disk, and battery information on the **left**; the local network scanner on the **right**.
 - All information is **centered** within its column and grouped into sections, with **side margins** in the form.
-- The window **cannot be maximized or resized manually**.
-- The **height adjusts automatically to the content** (for example, it grows when the countdown appears or more disks are detected).
+- The window **starts maximized** and cannot be resized manually; the page scrolls vertically if the content is taller than the window.
+- The network scanner box **adapts its size to the detected devices**.
 - **Automatic language:** if Windows is set to Spanish the interface is shown in Spanish; any other language shows English.
 - The icon from `design/Icon.ico` is embedded in the executable and is also used as the window icon.
 - System data refreshes on startup and automatically every 5 minutes.

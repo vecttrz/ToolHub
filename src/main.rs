@@ -520,7 +520,7 @@ fn network_table(ui: &mut egui::Ui, id: &str, devices: &[&NetDevice], t: Texts) 
     }
     egui::Grid::new(id)
         .num_columns(3)
-        .spacing([18.0, 3.0])
+        .spacing([12.0, 3.0])
         .striped(true)
         .show(ui, |ui| {
             ui.label(RichText::new(t.network_host).strong().small());
@@ -584,27 +584,23 @@ fn network_section(ui: &mut egui::Ui, app: &mut RustTimeApp, t: Texts) {
         .filter(|device| device.category == DeviceCategory::Other)
         .collect();
 
-    egui::ScrollArea::vertical()
-        .id_salt("net_scroll")
-        .max_height(210.0)
-        .show(ui, |ui| {
-            for (title, category, id) in groups {
-                ui.add_space(4.0);
-                ui.label(RichText::new(title).strong());
-                let list: Vec<&NetDevice> = devices
-                    .iter()
-                    .filter(|device| device.category == category)
-                    .collect();
-                network_table(ui, id, &list, t);
-            }
-            if !other.is_empty() {
-                ui.add_space(4.0);
-                ui.label(RichText::new(t.network_other).strong());
-                network_table(ui, "net_other", &other, t);
-            }
-            ui.add_space(4.0);
-            ui.label(RichText::new(t.network_note).small().weak());
-        });
+    // No fixed height: the group grows or shrinks with the detected devices.
+    for (title, category, id) in groups {
+        ui.add_space(4.0);
+        ui.label(RichText::new(title).strong());
+        let list: Vec<&NetDevice> = devices
+            .iter()
+            .filter(|device| device.category == category)
+            .collect();
+        network_table(ui, id, &list, t);
+    }
+    if !other.is_empty() {
+        ui.add_space(4.0);
+        ui.label(RichText::new(t.network_other).strong());
+        network_table(ui, "net_other", &other, t);
+    }
+    ui.add_space(4.0);
+    ui.label(RichText::new(t.network_note).small().weak());
 }
 
 fn format_number(value: u64, t: Texts) -> String {
@@ -641,6 +637,10 @@ impl eframe::App for RustTimeApp {
             .inner_margin(egui::Margin::symmetric(18, 4));
 
         egui::CentralPanel::default().frame(panel_frame).show(ui, |ui| {
+            egui::ScrollArea::vertical()
+                .id_salt("main_scroll")
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
             let start_y = ui.cursor().top();
                     ui.vertical_centered(|ui| {
                     ui.add_space(6.0);
@@ -649,10 +649,14 @@ impl eframe::App for RustTimeApp {
                     ui.add_space(10.0);
                 });
 
-                ui.horizontal_top(|ui| {
-                    let right_width = (ui.available_width() - 390.0).max(260.0);
-
-                    // Left column: shutdown and restart.
+                const RIGHT_WIDTH: f32 = 500.0;
+                const COLUMNS_WIDTH: f32 = 370.0 + 16.0 + RIGHT_WIDTH;
+                ui.vertical_centered(|ui| {
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(COLUMNS_WIDTH, 0.0),
+                        egui::Layout::left_to_right(egui::Align::Min),
+                        |ui| {
+                    // Left column: shutdown, computer, disks and battery.
                     ui.allocate_ui_with_layout(
                         egui::vec2(370.0, 0.0),
                         egui::Layout::top_down(egui::Align::Center),
@@ -748,16 +752,8 @@ impl eframe::App for RustTimeApp {
 
                             ui.add_space(6.0);
                             ui.label(RichText::new(t.shutdown_note).small().weak());
-                        },
-                    );
 
-                    ui.add_space(16.0);
-
-                    // Right column: computer information.
-                    ui.allocate_ui_with_layout(
-                        egui::vec2(right_width, 0.0),
-                        egui::Layout::top_down(egui::Align::Center),
-                        |ui| {
+                            ui.add_space(10.0);
                             ui.group(|ui| {
                                 ui.vertical_centered(|ui| {
                                     system_heading(ui, t.computer);
@@ -782,14 +778,24 @@ impl eframe::App for RustTimeApp {
                             });
                         },
                     );
-                });
 
-                ui.add_space(10.0);
-                ui.group(|ui| {
-                    ui.vertical_centered(|ui| {
-                        system_heading(ui, t.network);
-                        network_section(ui, self, t);
-                    });
+                    ui.add_space(16.0);
+
+                    // Right column: local network scanner.
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(RIGHT_WIDTH, 0.0),
+                        egui::Layout::top_down(egui::Align::Center),
+                        |ui| {
+                            ui.group(|ui| {
+                                ui.vertical_centered(|ui| {
+                                    system_heading(ui, t.network);
+                                    network_section(ui, self, t);
+                                });
+                            });
+                        },
+                    );
+                        },
+                    );
                 });
 
                 ui.vertical_centered(|ui| {
@@ -799,16 +805,25 @@ impl eframe::App for RustTimeApp {
                 });
 
             content_height = Some(ui.cursor().top() - start_y);
+                });
         });
 
         // Dynamic height: the window fits the actual content (with a small margin).
+        // A maximized window keeps the size chosen by the user/system.
+        let maximized = ui
+            .ctx()
+            .input(|i| i.viewport().maximized)
+            .unwrap_or(false);
         if let Some(height) = content_height {
-            let target = (height + 6.0).clamp(140.0, 900.0);
-            if (ui.ctx().viewport_rect().height() - target).abs() > 1.0 {
-                ui.ctx().send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(
-                    WINDOW_WIDTH,
-                    target,
-                )));
+            if !maximized {
+                let target = (height + 6.0).clamp(140.0, 900.0);
+                if (ui.ctx().viewport_rect().height() - target).abs() > 1.0 {
+                    ui.ctx()
+                        .send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(
+                            WINDOW_WIDTH,
+                            target,
+                        )));
+                }
             }
         }
     }
@@ -833,7 +848,7 @@ fn main() -> eframe::Result {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([WINDOW_WIDTH, 470.0])
             .with_min_inner_size([WINDOW_WIDTH, 140.0])
-            .with_maximized(false)
+            .with_maximized(true)
             .with_resizable(false)
             .with_maximize_button(false)
             .with_icon(window_icon()),

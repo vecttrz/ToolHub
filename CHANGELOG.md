@@ -16,7 +16,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Battery information: consumed cycles, current charge, and health.
 - Local network scanner: on-demand **Scan network** button with separate tables for Windows, Android, and iOS devices (hostname, IP address, and MAC address), plus an optional "Other devices" table.
 - Button to restart the application as administrator when S.M.A.R.T. is unavailable.
-- Two-column horizontal, centered interface with dynamic height and a non-maximizable window.
+- Centered layout with a non-maximizable window; the application starts maximized and scrolls if the content exceeds the window height.
 - Automatic language detection: Spanish when Windows is set to Spanish, English otherwise.
 - Application icon embedded in the executable and the window.
 - Credits: vecttrz · 2026.

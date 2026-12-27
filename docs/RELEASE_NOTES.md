@@ -21,8 +21,8 @@ To uninstall, use *Add or remove programs* or run `unins000.exe` from the instal
 - Computer information: manufacturer, model, and BIOS/motherboard date.
 - Disk information: type, capacity, **total power-on hours** and **power-cycle (start) count** (S.M.A.R.T., requires administrator).
 - Battery information: **cycles**, **current charge**, and **health**.
-- **Local network scanner:** a **Scan network** button shows separate tables for **Windows**, **Android**, and **iOS** devices with hostname, IP address, and MAC address (heuristic classification via mDNS, ports, TTL, NetBIOS, and MAC vendor).
-- Horizontal, centered interface with dynamic height and a non-maximizable window.
+- **Local network scanner** on the right: a **Scan network** button shows separate tables for **Windows**, **Android**, and **iOS** devices with hostname, IP address, and MAC address (heuristic classification via mDNS, ports, TTL, NetBIOS, and MAC vendor). The box adapts its size to the results.
+- Centered interface: shutdown, computer, disk, and battery on the left; the local network scanner on the right; the window starts maximized.
 - **Automatic language:** Spanish when Windows is set to Spanish; English otherwise.
 - Application icon, credits (vecttrz · 2026), and data refresh every 5 minutes.
 
