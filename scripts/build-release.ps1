@@ -4,10 +4,10 @@ $root = Split-Path -Parent $PSScriptRoot
 $version = '0.1.0'
 $releaseDir = Join-Path $root 'release'
 $stagingDir = Join-Path $releaseDir 'portable'
-$exeSource = Join-Path $root 'target\release\rusttime.exe'
-$setupFile = Join-Path $releaseDir "RustTime-v$version-setup.exe"
-$zipFile = Join-Path $releaseDir "RustTime-v$version-portable.zip"
-$checksumsFile = Join-Path $releaseDir "RustTime-v$version-checksums.txt"
+$exeSource = Join-Path $root 'target\release\toolhub.exe'
+$setupFile = Join-Path $releaseDir "ToolHub-v$version-setup.exe"
+$zipFile = Join-Path $releaseDir "ToolHub-v$version-portable.zip"
+$checksumsFile = Join-Path $releaseDir "ToolHub-v$version-checksums.txt"
 
 # Make sure cargo is available.
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
@@ -33,7 +33,7 @@ Remove-Item $stagingDir -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $stagingDir | Out-Null
 
 Write-Host '==> Preparing portable version...'
-Copy-Item $exeSource (Join-Path $stagingDir 'RustTime.exe')
+Copy-Item $exeSource (Join-Path $stagingDir 'ToolHub.exe')
 Copy-Item (Join-Path $root 'README.md') $stagingDir
 Copy-Item (Join-Path $root 'LICENSE') $stagingDir
 Copy-Item (Join-Path $root 'CHANGELOG.md') $stagingDir
@@ -56,7 +56,7 @@ if (-not $iscc) {
 }
 
 Remove-Item $setupFile -Force -ErrorAction SilentlyContinue
-& $iscc (Join-Path $root 'installer\RustTime.iss')
+& $iscc (Join-Path $root 'installer\ToolHub.iss')
 if ($LASTEXITCODE -ne 0) { throw 'ISCC.exe failed to generate the installer.' }
 
 Write-Host '==> Computing SHA-256 checksums...'

@@ -1,16 +1,16 @@
-# RustTime v0.1.0
+# ToolHub v0.1.0
 
-First public release of RustTime.
+First public release of ToolHub.
 
-![RustTime main window in English](https://raw.githubusercontent.com/vecttrz/RustTime/main/docs/Screenshot.png)
+![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/RustTime/main/docs/Screenshot.png)
 
 📄 **Product description and installation instructions:** [docs/PRODUCT.md](https://github.com/vecttrz/RustTime/blob/main/docs/PRODUCT.md) — also attached to this release.
 
 ## Quick installation
 
-**Installer (recommended):** download `RustTime-v0.1.0-setup.exe`, run it, accept the User Account Control prompt if it appears, and follow the wizard. RustTime will be available in the Start menu and, if selected, on the desktop.
+**Installer (recommended):** download `ToolHub-v0.1.0-setup.exe`, run it, accept the User Account Control prompt if it appears, and follow the wizard. ToolHub will be available in the Start menu and, if selected, on the desktop.
 
-**Portable:** download `RustTime-v0.1.0-portable.zip`, extract the files, and run `RustTime.exe`. No installation is required.
+**Portable:** download `ToolHub-v0.1.0-portable.zip`, extract the files, and run `ToolHub.exe`. No installation is required.
 
 To uninstall, use *Add or remove programs* or run `unins000.exe` from the installation folder.
 
@@ -30,15 +30,15 @@ To uninstall, use *Add or remove programs* or run `unins000.exe` from the instal
 
 | File | Description |
 | --- | --- |
-| `RustTime-v0.1.0-setup.exe` | Inno Setup installer (shortcuts and uninstaller). |
-| `RustTime-v0.1.0-portable.zip` | Portable version: contains `RustTime.exe`, README, LICENSE, and CHANGELOG. |
-| `RustTime-v0.1.0-checksums.txt` | SHA-256 hashes of the two files above. |
+| `ToolHub-v0.1.0-setup.exe` | Inno Setup installer (shortcuts and uninstaller). |
+| `ToolHub-v0.1.0-portable.zip` | Portable version: contains `ToolHub.exe`, README, LICENSE, and CHANGELOG. |
+| `ToolHub-v0.1.0-checksums.txt` | SHA-256 hashes of the two files above. |
 
 ## Verification
 
 ```powershell
-Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
-Get-FileHash .\RustTime-v0.1.0-portable.zip -Algorithm SHA256
+Get-FileHash .\ToolHub-v0.1.0-setup.exe -Algorithm SHA256
+Get-FileHash .\ToolHub-v0.1.0-portable.zip -Algorithm SHA256
 ```
 
 ## Requirements

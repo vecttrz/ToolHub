@@ -1,8 +1,8 @@
 [package]
-name = "rusttime"
+name = "toolhub"
 version = "0.1.0"
 edition = "2024"
-description = "Schedule Windows shutdown or restart with a graphical interface"
+description = "ToolHub: Windows shutdown scheduler, hardware info and local network scanner"
 
 [dependencies]
 eframe = "0.37.0"

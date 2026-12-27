@@ -40,7 +40,7 @@ pub fn scan(t: Texts) -> NetScan {
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
     let script_path = std::env::temp_dir().join(format!(
-        "rusttime_netscan_{}_{}.ps1",
+        "toolhub_netscan_{}_{}.ps1",
         std::process::id(),
         stamp
     ));

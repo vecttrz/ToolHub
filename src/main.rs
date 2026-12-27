@@ -59,7 +59,7 @@ enum StatusKind {
     Error,
 }
 
-struct RustTimeApp {
+struct ToolHubApp {
     lang: Lang,
     hours: u32,
     minutes: u32,
@@ -78,7 +78,7 @@ struct RustTimeApp {
     net_rx: Option<Receiver<NetScan>>,
 }
 
-impl Default for RustTimeApp {
+impl Default for ToolHubApp {
     fn default() -> Self {
         let lang = Lang::detect();
         Self {
@@ -102,7 +102,7 @@ impl Default for RustTimeApp {
     }
 }
 
-impl RustTimeApp {
+impl ToolHubApp {
     fn new(_cc: &eframe::CreationContext<'_>) -> Self {
         let mut app = Self::default();
         app.refresh_system();
@@ -375,7 +375,7 @@ fn disk_section(
     ui: &mut egui::Ui,
     disks: &[DiskInfo],
     info: &SystemInfo,
-    app: &mut RustTimeApp,
+    app: &mut ToolHubApp,
     t: Texts,
 ) {
     ui.label(RichText::new(t.power_hours_caption).small().weak());
@@ -546,7 +546,7 @@ fn network_table(ui: &mut egui::Ui, id: &str, devices: &[&NetDevice], t: Texts) 
         });
 }
 
-fn network_section(ui: &mut egui::Ui, app: &mut RustTimeApp, t: Texts) {
+fn network_section(ui: &mut egui::Ui, app: &mut ToolHubApp, t: Texts) {
     ui.horizontal(|ui| {
         let button = egui::Button::new(t.network_scan_button);
         if ui.add_enabled(!app.net_loading, button).clicked() {
@@ -615,7 +615,7 @@ fn format_number(value: u64, t: Texts) -> String {
     result
 }
 
-impl eframe::App for RustTimeApp {
+impl eframe::App for ToolHubApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         if self.schedule.is_some() {
             ui.ctx().request_repaint_after(Duration::from_secs(1));
@@ -644,7 +644,7 @@ impl eframe::App for RustTimeApp {
             let start_y = ui.cursor().top();
                     ui.vertical_centered(|ui| {
                     ui.add_space(6.0);
-                    ui.heading(RichText::new("RustTime").size(24.0).strong());
+                    ui.heading(RichText::new("ToolHub").size(24.0).strong());
                     ui.label(t.app_subtitle);
                     ui.add_space(10.0);
                 });
@@ -657,7 +657,7 @@ impl eframe::App for RustTimeApp {
                         egui::Layout::left_to_right(egui::Align::Min),
                         |ui| {
                     // Left column: shutdown, computer, disks and battery.
-                    ui.allocate_ui_with_layout(
+                    let left_column = ui.allocate_ui_with_layout(
                         egui::vec2(370.0, 0.0),
                         egui::Layout::top_down(egui::Align::Center),
                         |ui| {
@@ -778,15 +778,18 @@ impl eframe::App for RustTimeApp {
                             });
                         },
                     );
+                    let left_height = left_column.response.rect.height();
 
                     ui.add_space(16.0);
 
-                    // Right column: local network scanner.
+                    // Right column: local network scanner, same height as the left column
+                    // so its bottom edge lines up with the battery box.
                     ui.allocate_ui_with_layout(
                         egui::vec2(RIGHT_WIDTH, 0.0),
                         egui::Layout::top_down(egui::Align::Center),
                         |ui| {
                             ui.group(|ui| {
+                                ui.set_min_height((left_height - 12.0).max(0.0));
                                 ui.vertical_centered(|ui| {
                                     system_heading(ui, t.network);
                                     network_section(ui, self, t);
@@ -857,8 +860,8 @@ fn main() -> eframe::Result {
     };
 
     eframe::run_native(
-        "RustTime",
+        "ToolHub",
         options,
-        Box::new(|cc| Ok(Box::new(RustTimeApp::new(cc)))),
+        Box::new(|cc| Ok(Box::new(ToolHubApp::new(cc)))),
     )
 }

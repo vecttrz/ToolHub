@@ -1,4 +1,4 @@
-# RustTime — Product Description
+# ToolHub — Product Description
 
 **Version:** 0.1.0  
 **Developer:** vecttrz  
@@ -10,17 +10,17 @@
 
 ## 1. Executive summary
 
-RustTime is a lightweight Windows desktop application that lets you **schedule a computer shutdown or restart** by hours and minutes, cancel that schedule, inspect technical hardware information (**computer identification and BIOS/motherboard dates**, **total power-on hours and start count for each disk**, and **battery status** with cycles, charge, and health), and **scan the local network** to list Windows, Android, and iOS devices with their hostname, IP address, and MAC address.
+ToolHub is a lightweight Windows desktop application that lets you **schedule a computer shutdown or restart** by hours and minutes, cancel that schedule, inspect technical hardware information (**computer identification and BIOS/motherboard dates**, **total power-on hours and start count for each disk**, and **battery status** with cycles, charge, and health), and **scan the local network** to list Windows, Android, and iOS devices with their hostname, IP address, and MAC address.
 
 The information is presented in a horizontal, centered window with automatic height. The interface language follows the system: Spanish when Windows is set to Spanish, English otherwise.
 
-![RustTime main window in English](https://raw.githubusercontent.com/vecttrz/RustTime/main/docs/Screenshot.png)
+![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/RustTime/main/docs/Screenshot.png)
 
 ---
 
 ## 2. Purpose and target audience
 
-RustTime is intended for:
+ToolHub is intended for:
 
 - Users who need to leave a long task running and **automatically shut down or restart** when it finishes.
 - Users who want to **quickly cancel** a pending shutdown schedule.
@@ -39,7 +39,7 @@ It does not require an internet connection, does not send data, and only writes 
 | Time selection | Hours (0–8,760, up to 365 days) and minutes (0–59). |
 | Shut down | Runs `shutdown /s /t <seconds>`. |
 | Restart | Runs `shutdown /r /t <seconds>`. |
-| Schedule | Starts the Windows countdown; it keeps running even if RustTime is closed. |
+| Schedule | Starts the Windows countdown; it keeps running even if ToolHub is closed. |
 | Cancel operation | Runs `shutdown /a`. |
 | Disable automatic shutdown | Cancels any schedule and blocks new schedules while checked. |
 | Status and countdown | Shows the result of each action and the remaining time. |
@@ -97,22 +97,22 @@ It does not require an internet connection, does not send data, and only writes 
 
 ### 5.1 Installer (recommended)
 
-1. Download **`RustTime-v0.1.0-setup.exe`** from the repository's *Releases* section.
+1. Download **`ToolHub-v0.1.0-setup.exe`** from the repository's *Releases* section.
 2. Run the file. If Windows shows the User Account Control (UAC) prompt, click **Yes**.
 3. Choose the wizard language and follow the instructions.
-4. Select the destination folder (default: `C:\Program Files\RustTime`).
+4. Select the destination folder (default: `C:\Program Files\ToolHub`).
 5. Optionally check **Create a desktop shortcut**.
 6. Click **Install** and then **Finish**.
 
-RustTime will be available in the Start menu and, if selected, on the desktop.
+ToolHub will be available in the Start menu and, if selected, on the desktop.
 
-**Uninstallation:** open *Add or remove programs*, select RustTime, and click **Uninstall**. You can also run `unins000.exe` from the installation folder.
+**Uninstallation:** open *Add or remove programs*, select ToolHub, and click **Uninstall**. You can also run `unins000.exe` from the installation folder.
 
 ### 5.2 Portable version (no installation)
 
-1. Download **`RustTime-v0.1.0-portable.zip`**.
+1. Download **`ToolHub-v0.1.0-portable.zip`**.
 2. Extract the contents to any folder (for example, a USB drive).
-3. Run **`RustTime.exe`**.
+3. Run **`ToolHub.exe`**.
 
 It does not create shortcuts or registry entries. To "uninstall" it, simply delete the folder.
 
@@ -124,7 +124,7 @@ cd RustTime
 cargo build --release
 ```
 
-The executable will be at `target\release\rusttime.exe`.
+The executable will be at `target\release\toolhub.exe`.
 
 To also generate the installer and the portable ZIP:
 
@@ -138,7 +138,7 @@ The artifacts are created in `release\`.
 
 ## 6. Basic usage
 
-1. Open RustTime.
+1. Open ToolHub.
 2. Set **hours** and **minutes**.
 3. Select **Shut down the computer** or **Restart the computer**.
 4. Click **Schedule**.
@@ -157,7 +157,7 @@ shutdown /a
 
 - Double-check the time before scheduling a shutdown.
 - Save your work before using short delays.
-- Disk and battery data are obtained through Windows and PowerShell commands; RustTime does not send them to any server. The network scan runs only when requested and only probes devices on the local network.
+- Disk and battery data are obtained through Windows and PowerShell commands; ToolHub does not send them to any server. The network scan runs only when requested and only probes devices on the local network.
 - If you grant administrator permissions, do so only from the application's own **Restart as administrator** button.
 
 ---
@@ -166,10 +166,10 @@ shutdown /a
 
 | Situation | Solution |
 | --- | --- |
-| "Hours unavailable" / "Starts unavailable" for disks | Windows restricts S.M.A.R.T. counters to elevated processes: click **Restart as administrator** and accept UAC. RustTime reads power-on hours and power-cycle (start) count from `Get-PhysicalDisk`/`Get-Disk` reliability counters, falling back to raw ATA S.M.A.R.T. attributes 09 and 0C. Some NVMe drives, USB enclosures and RAID controllers never expose these values; in that case a vendor utility (CrystalDiskInfo, smartmontools) is needed. |
-| "No battery detected" on a laptop | RustTime follows Windows battery detection; check that the battery driver is installed correctly. |
+| "Hours unavailable" / "Starts unavailable" for disks | Windows restricts S.M.A.R.T. counters to elevated processes: click **Restart as administrator** and accept UAC. ToolHub reads power-on hours and power-cycle (start) count from `Get-PhysicalDisk`/`Get-Disk` reliability counters, falling back to raw ATA S.M.A.R.T. attributes 09 and 0C. Some NVMe drives, USB enclosures and RAID controllers never expose these values; in that case a vendor utility (CrystalDiskInfo, smartmontools) is needed. |
+| "No battery detected" on a laptop | ToolHub follows Windows battery detection; check that the battery driver is installed correctly. |
 | The shutdown is not cancelled | Run `shutdown /a` as administrator. |
-| The interface appears in the wrong language | RustTime follows the Windows UI language, not the regional format. |
+| The interface appears in the wrong language | ToolHub follows the Windows UI language, not the regional format. |
 | Device names or types in the local network list are unknown or wrong | Classification is heuristic (mDNS, ports, TTL, NetBIOS, MAC vendor). Phones with randomized MAC addresses or that block probes may show as *Unknown* or under **Other devices**. |
 | The installer does not open | Verify the file's SHA-256 hash against the one included in the release. |
 
@@ -177,11 +177,11 @@ shutdown /a
 
 ## 9. Integrity verification
 
-The release includes `RustTime-v0.1.0-checksums.txt` with SHA-256 hashes. To verify them:
+The release includes `ToolHub-v0.1.0-checksums.txt` with SHA-256 hashes. To verify them:
 
 ```powershell
-Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
-Get-FileHash .\RustTime-v0.1.0-portable.zip -Algorithm SHA256
+Get-FileHash .\ToolHub-v0.1.0-setup.exe -Algorithm SHA256
+Get-FileHash .\ToolHub-v0.1.0-portable.zip -Algorithm SHA256
 ```
 
 ---
@@ -190,4 +190,4 @@ Get-FileHash .\RustTime-v0.1.0-portable.zip -Algorithm SHA256
 
 **vecttrz** · 2026.
 
-RustTime is distributed under the **MIT** license. See the `LICENSE` file included in the repository and in the installation.
+ToolHub is distributed under the **MIT** license. See the `LICENSE` file included in the repository and in the installation.

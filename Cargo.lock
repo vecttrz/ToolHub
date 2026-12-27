@@ -2745,16 +2745,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rusttime"
-version = "0.1.0"
-dependencies = [
- "eframe",
- "image",
- "serde_json",
- "winres",
-]
-
-[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3239,6 +3229,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31"
 dependencies = [
  "winnow",
+]
+
+[[package]]
+name = "toolhub"
+version = "0.1.0"
+dependencies = [
+ "eframe",
+ "image",
+ "serde_json",
+ "winres",
 ]
 
 [[package]]

@@ -1,8 +1,8 @@
-#define AppName "RustTime"
+#define AppName "ToolHub"
 #define AppVersion "0.1.0"
 #define AppPublisher "vecttrz"
-#define AppExeName "RustTime.exe"
-#define SourceExe "..\target\release\rusttime.exe"
+#define AppExeName "ToolHub.exe"
+#define SourceExe "..\target\release\toolhub.exe"
 
 [Setup]
 AppId={{901A19D8-55D4-405F-934B-A0293C360B3F}
@@ -15,7 +15,7 @@ AppUpdatesURL=https://github.com/vecttrz/RustTime/releases
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 OutputDir=..\release
-OutputBaseFilename=RustTime-v{#AppVersion}-setup
+OutputBaseFilename=ToolHub-v{#AppVersion}-setup
 SetupIconFile=..\design\Icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 LicenseFile=..\LICENSE

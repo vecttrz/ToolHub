@@ -1,4 +1,4 @@
-# RustTime
+# ToolHub
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 ![Rust](https://img.shields.io/badge/Rust-1.100%2B-orange)
@@ -7,7 +7,7 @@
 
 A Windows desktop application written in Rust that lets you schedule a **shutdown** or **restart**, cancel or disable that schedule, inspect **computer**, **disk**, and **battery** information, and **scan your local network** to list Windows, Android, and iOS devices.
 
-![RustTime in English](docs/Screenshot.png)
+![ToolHub in English](docs/Screenshot.png)
 
 📄 **Product description and installation instructions:** [docs/PRODUCT.md](docs/PRODUCT.md)
 
@@ -19,18 +19,18 @@ These files are published on the [releases page](https://github.com/vecttrz/Rust
 
 | Artifact | File | Recommended use |
 | --- | --- | --- |
-| **Installer** | `RustTime-v0.1.0-setup.exe` | Installs to `{Program Files}\RustTime`, with a shortcut and uninstaller. |
-| **Portable** | `RustTime-v0.1.0-portable.zip` | Run without installing, for example from a USB drive. |
-| **Checksums** | `RustTime-v0.1.0-checksums.txt` | SHA-256 verification of the files above. |
+| **Installer** | `ToolHub-v0.1.0-setup.exe` | Installs to `{Program Files}\ToolHub`, with a shortcut and uninstaller. |
+| **Portable** | `ToolHub-v0.1.0-portable.zip` | Run without installing, for example from a USB drive. |
+| **Checksums** | `ToolHub-v0.1.0-checksums.txt` | SHA-256 verification of the files above. |
 
-- [Download installer](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/RustTime-v0.1.0-setup.exe)
-- [Download portable version](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/RustTime-v0.1.0-portable.zip)
-- [View checksums](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/RustTime-v0.1.0-checksums.txt)
+- [Download installer](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/ToolHub-v0.1.0-setup.exe)
+- [Download portable version](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/ToolHub-v0.1.0-portable.zip)
+- [View checksums](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/ToolHub-v0.1.0-checksums.txt)
 
 To verify a file in PowerShell:
 
 ```powershell
-Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
+Get-FileHash .\ToolHub-v0.1.0-setup.exe -Algorithm SHA256
 ```
 
 ## Features
@@ -39,7 +39,7 @@ Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
 
 - Choose **hours** and **minutes** (up to 365 days).
 - Choose whether to **shut down** or **restart** the computer.
-- **Schedule** button: runs `shutdown /s /t <seconds>` or `shutdown /r /t <seconds>`. The Windows countdown keeps running even if RustTime is closed.
+- **Schedule** button: runs `shutdown /s /t <seconds>` or `shutdown /r /t <seconds>`. The Windows countdown keeps running even if ToolHub is closed.
 - **Disable automatic shutdown** checkbox: runs `shutdown /a` and blocks new schedules while it is checked.
 - **Cancel current operation** button to abort the pending schedule.
 - Displays the remaining time and the result of each operation.
@@ -81,16 +81,16 @@ Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
 
 ### Installer
 
-1. Download `RustTime-v0.1.0-setup.exe`.
+1. Download `ToolHub-v0.1.0-setup.exe`.
 2. Run it and follow the wizard.
-3. Open RustTime from the Start menu or the desktop shortcut.
+3. Open ToolHub from the Start menu or the desktop shortcut.
 
 The uninstaller is located in the installation folder and in *Add or remove programs*.
 
 ### Portable
 
-1. Download `RustTime-v0.1.0-portable.zip`.
-2. Extract `RustTime.exe`.
+1. Download `ToolHub-v0.1.0-portable.zip`.
+2. Extract `ToolHub.exe`.
 3. Run it directly; no installation or registry writes are required.
 
 ## Requirements
@@ -111,7 +111,7 @@ cargo build --release
 powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1
 ```
 
-The compiled executable is written to `target\release\rusttime.exe` and the release artifacts to `release\`.
+The compiled executable is written to `target\release\toolhub.exe` and the release artifacts to `release\`.
 
 ## Quick start
 
@@ -129,11 +129,11 @@ shutdown /a
 
 ## Troubleshooting
 
-- **"Hours unavailable" or "Starts unavailable" for disks:** Windows restricts S.M.A.R.T. counters to elevated processes. Click **Restart as administrator** and accept the UAC prompt. RustTime reads power-on hours and power-cycle (start) count from `Get-PhysicalDisk`/`Get-Disk` reliability counters, falling back to raw ATA S.M.A.R.T. attributes 09 and 0C. Some NVMe drives, USB enclosures and RAID controllers do not expose these values at all; in that case only a vendor utility (for example CrystalDiskInfo or smartmontools) may show them.
-- **"No battery detected" on a laptop:** RustTime uses the Windows battery report; if your laptop has a battery but it is not detected, check that the battery driver is installed correctly.
+- **"Hours unavailable" or "Starts unavailable" for disks:** Windows restricts S.M.A.R.T. counters to elevated processes. Click **Restart as administrator** and accept the UAC prompt. ToolHub reads power-on hours and power-cycle (start) count from `Get-PhysicalDisk`/`Get-Disk` reliability counters, falling back to raw ATA S.M.A.R.T. attributes 09 and 0C. Some NVMe drives, USB enclosures and RAID controllers do not expose these values at all; in that case only a vendor utility (for example CrystalDiskInfo or smartmontools) may show them.
+- **"No battery detected" on a laptop:** ToolHub uses the Windows battery report; if your laptop has a battery but it is not detected, check that the battery driver is installed correctly.
 - **The shutdown is not cancelled:** check that no other schedule is active and run `shutdown /a` as administrator.
 - **Unknown device names or types in the local network list:** Windows, Android, and iOS devices are classified heuristically (mDNS services, open ports, ICMP TTL, NetBIOS and MAC vendor). Phones that randomize their MAC address or block probes may appear as *Unknown* or under **Other devices**; this is expected.
-- **Wrong language:** RustTime follows the Windows *user interface language* (`GetUserDefaultUILanguage`), not the regional format.
+- **Wrong language:** ToolHub follows the Windows *user interface language* (`GetUserDefaultUILanguage`), not the regional format.
 
 ## Repository structure
 

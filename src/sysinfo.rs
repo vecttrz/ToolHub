@@ -131,7 +131,7 @@ try {
     }
 
     if ($result.hasBattery) {
-        $tempFile = Join-Path $env:TEMP ("rusttime_batt_" + [guid]::NewGuid().ToString('N') + '.xml')
+        $tempFile = Join-Path $env:TEMP ("toolhub_batt_" + [guid]::NewGuid().ToString('N') + '.xml')
         & powercfg /batteryreport /output $tempFile /xml | Out-Null
         $xml = [xml](Get-Content -Path $tempFile -Raw -ErrorAction Stop)
 
