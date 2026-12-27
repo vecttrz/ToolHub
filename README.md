@@ -15,7 +15,7 @@ A Windows desktop application written in Rust that lets you schedule a **shutdow
 
 ## Downloads
 
-These files are published on the [releases page](https://github.com/vecttrz/RustTime/releases):
+These files are published on the [releases page](https://github.com/vecttrz/ToolHub/releases):
 
 | Artifact | File | Recommended use |
 | --- | --- | --- |
@@ -23,9 +23,9 @@ These files are published on the [releases page](https://github.com/vecttrz/Rust
 | **Portable** | `ToolHub-v0.1.0-portable.zip` | Run without installing, for example from a USB drive. |
 | **Checksums** | `ToolHub-v0.1.0-checksums.txt` | SHA-256 verification of the files above. |
 
-- [Download installer](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/ToolHub-v0.1.0-setup.exe)
-- [Download portable version](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/ToolHub-v0.1.0-portable.zip)
-- [View checksums](https://github.com/vecttrz/RustTime/releases/download/v0.1.0/ToolHub-v0.1.0-checksums.txt)
+- [Download installer](https://github.com/vecttrz/ToolHub/releases/download/v0.1.0/ToolHub-v0.1.0-setup.exe)
+- [Download portable version](https://github.com/vecttrz/ToolHub/releases/download/v0.1.0/ToolHub-v0.1.0-portable.zip)
+- [View checksums](https://github.com/vecttrz/ToolHub/releases/download/v0.1.0/ToolHub-v0.1.0-checksums.txt)
 
 To verify a file in PowerShell:
 

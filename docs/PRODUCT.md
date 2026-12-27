@@ -14,7 +14,7 @@ ToolHub is a lightweight Windows desktop application that lets you **schedule a 
 
 The information is presented in a horizontal, centered window with automatic height. The interface language follows the system: Spanish when Windows is set to Spanish, English otherwise.
 
-![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/RustTime/main/docs/Screenshot.png)
+![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/ToolHub/main/docs/Screenshot.png)
 
 ---
 
@@ -119,8 +119,8 @@ It does not create shortcuts or registry entries. To "uninstall" it, simply dele
 ### 5.3 Building from source
 
 ```powershell
-git clone https://github.com/vecttrz/RustTime.git
-cd RustTime
+git clone https://github.com/vecttrz/ToolHub.git
+cd ToolHub
 cargo build --release
 ```
 

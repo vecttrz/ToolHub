@@ -22,4 +22,4 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Credits: vecttrz · 2026.
 - Release artifacts: installer (Inno Setup) and portable version (ZIP).
 
-[0.1.0]: https://github.com/vecttrz/RustTime/releases/tag/v0.1.0
+[0.1.0]: https://github.com/vecttrz/ToolHub/releases/tag/v0.1.0
