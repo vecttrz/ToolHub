@@ -663,8 +663,7 @@ impl eframe::App for ToolHubApp {
                         |ui| {
                             ui.group(|ui| {
                                 ui.vertical_centered(|ui| {
-                                    ui.heading(t.shutdown_restart);
-                            ui.add_space(6.0);
+                            ui.add_space(4.0);
 
                             centered_row(ui, 220.0, |ui| {
                                 ui.label(t.hours_label);

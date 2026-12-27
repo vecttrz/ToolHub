@@ -32,7 +32,6 @@ impl Lang {
         match self {
             Self::Spanish => Texts {
                 app_subtitle: "Apagado, reinicio e información del equipo",
-                shutdown_restart: "Apagado / Reinicio",
                 hours_label: "Horas:",
                 minutes_label: "Minutos:",
                 shutdown_option: "Apagar el equipo",
@@ -107,7 +106,6 @@ impl Lang {
             },
             Self::English => Texts {
                 app_subtitle: "Shutdown, restart and computer information",
-                shutdown_restart: "Shutdown / Restart",
                 hours_label: "Hours:",
                 minutes_label: "Minutes:",
                 shutdown_option: "Shut down the computer",
@@ -188,7 +186,6 @@ impl Lang {
 #[derive(Clone, Copy)]
 pub struct Texts {
     pub app_subtitle: &'static str,
-    pub shutdown_restart: &'static str,
     pub hours_label: &'static str,
     pub minutes_label: &'static str,
     pub shutdown_option: &'static str,
