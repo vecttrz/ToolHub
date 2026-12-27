@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 
 mod i18n;
+mod netscan;
 mod sysinfo;
 
 use std::os::windows::process::CommandExt;
@@ -12,6 +13,7 @@ use std::time::{Duration, Instant};
 
 use eframe::egui::{self, Color32, RichText};
 use i18n::{Lang, Texts};
+use netscan::{DeviceCategory, NetDevice, NetScan};
 use sysinfo::{BatteryInfo, DiskInfo, SystemInfo};
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -70,6 +72,10 @@ struct RustTimeApp {
     sys_loading: bool,
     sys_rx: Option<Receiver<SystemInfo>>,
     last_sys_refresh: Option<Instant>,
+    net: NetScan,
+    net_loading: bool,
+    net_scanned: bool,
+    net_rx: Option<Receiver<NetScan>>,
 }
 
 impl Default for RustTimeApp {
@@ -88,6 +94,10 @@ impl Default for RustTimeApp {
             sys_loading: false,
             sys_rx: None,
             last_sys_refresh: None,
+            net: NetScan::default(),
+            net_loading: false,
+            net_scanned: false,
+            net_rx: None,
         }
     }
 }
@@ -137,6 +147,32 @@ impl RustTimeApp {
             .is_none_or(|moment| moment.elapsed() >= AUTO_REFRESH)
         {
             self.refresh_system();
+        }
+    }
+
+    fn scan_network(&mut self) {
+        if self.net_loading {
+            return;
+        }
+        let (sender, receiver) = mpsc::channel();
+        self.net_rx = Some(receiver);
+        self.net_loading = true;
+        let t = self.lang.texts();
+        thread::spawn(move || {
+            let _ = sender.send(netscan::scan(t));
+        });
+    }
+
+    fn poll_network(&mut self) {
+        let received = self
+            .net_rx
+            .as_ref()
+            .and_then(|receiver| receiver.try_recv().ok());
+        if let Some(scan) = received {
+            self.net = scan;
+            self.net_loading = false;
+            self.net_rx = None;
+            self.net_scanned = true;
         }
     }
 
@@ -477,6 +513,100 @@ fn battery_section(ui: &mut egui::Ui, batteries: &[BatteryInfo], info: &SystemIn
     }
 }
 
+fn network_table(ui: &mut egui::Ui, id: &str, devices: &[&NetDevice], t: Texts) {
+    if devices.is_empty() {
+        ui.label(RichText::new(t.network_empty).small().weak());
+        return;
+    }
+    egui::Grid::new(id)
+        .num_columns(3)
+        .spacing([18.0, 3.0])
+        .striped(true)
+        .show(ui, |ui| {
+            ui.label(RichText::new(t.network_host).strong().small());
+            ui.label(RichText::new(t.network_ip).strong().small());
+            ui.label(RichText::new(t.network_mac).strong().small());
+            ui.end_row();
+            for device in devices {
+                let hostname = if device.hostname.is_empty() {
+                    t.network_unknown_host
+                } else {
+                    device.hostname.as_str()
+                };
+                let mac = if device.mac.is_empty() {
+                    t.network_unknown_mac
+                } else {
+                    device.mac.as_str()
+                };
+                ui.label(hostname);
+                ui.monospace(&device.ip);
+                ui.monospace(mac);
+                ui.end_row();
+            }
+        });
+}
+
+fn network_section(ui: &mut egui::Ui, app: &mut RustTimeApp, t: Texts) {
+    ui.horizontal(|ui| {
+        let button = egui::Button::new(t.network_scan_button);
+        if ui.add_enabled(!app.net_loading, button).clicked() {
+            app.scan_network();
+        }
+        if app.net_loading {
+            ui.spinner();
+            ui.label(t.network_scanning);
+        }
+    });
+
+    if let Some(error) = &app.net.error {
+        ui.label(
+            RichText::new(format!("{}{}", t.network_error_prefix, error))
+                .small()
+                .weak(),
+        );
+    }
+
+    if !app.net_scanned {
+        if !app.net_loading {
+            ui.label(RichText::new(t.network_initial).small().weak());
+        }
+        return;
+    }
+
+    let devices = &app.net.devices;
+    let groups = [
+        (t.network_windows, DeviceCategory::Windows, "net_windows"),
+        (t.network_android, DeviceCategory::Android, "net_android"),
+        (t.network_ios, DeviceCategory::Ios, "net_ios"),
+    ];
+    let other: Vec<&NetDevice> = devices
+        .iter()
+        .filter(|device| device.category == DeviceCategory::Other)
+        .collect();
+
+    egui::ScrollArea::vertical()
+        .id_salt("net_scroll")
+        .max_height(210.0)
+        .show(ui, |ui| {
+            for (title, category, id) in groups {
+                ui.add_space(4.0);
+                ui.label(RichText::new(title).strong());
+                let list: Vec<&NetDevice> = devices
+                    .iter()
+                    .filter(|device| device.category == category)
+                    .collect();
+                network_table(ui, id, &list, t);
+            }
+            if !other.is_empty() {
+                ui.add_space(4.0);
+                ui.label(RichText::new(t.network_other).strong());
+                network_table(ui, "net_other", &other, t);
+            }
+            ui.add_space(4.0);
+            ui.label(RichText::new(t.network_note).small().weak());
+        });
+}
+
 fn format_number(value: u64, t: Texts) -> String {
     let text = value.to_string();
     let mut result = String::new();
@@ -494,7 +624,11 @@ impl eframe::App for RustTimeApp {
         if self.schedule.is_some() {
             ui.ctx().request_repaint_after(Duration::from_secs(1));
         }
+        if self.net_loading {
+            ui.ctx().request_repaint_after(Duration::from_millis(200));
+        }
         self.poll_system();
+        self.poll_network();
 
         let info = self.system.clone();
         let status = self.status.clone();
@@ -648,6 +782,14 @@ impl eframe::App for RustTimeApp {
                             });
                         },
                     );
+                });
+
+                ui.add_space(10.0);
+                ui.group(|ui| {
+                    ui.vertical_centered(|ui| {
+                        system_heading(ui, t.network);
+                        network_section(ui, self, t);
+                    });
                 });
 
                 ui.vertical_centered(|ui| {

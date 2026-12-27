@@ -10,7 +10,7 @@
 
 ## 1. Executive summary
 
-RustTime is a lightweight Windows desktop application that lets you **schedule a computer shutdown or restart** by hours and minutes, cancel that schedule, and inspect technical hardware information: **computer identification and BIOS/motherboard dates**, **total power-on hours and start count for each disk**, and **battery status** (cycles, charge, and health).
+RustTime is a lightweight Windows desktop application that lets you **schedule a computer shutdown or restart** by hours and minutes, cancel that schedule, inspect technical hardware information (**computer identification and BIOS/motherboard dates**, **total power-on hours and start count for each disk**, and **battery status** with cycles, charge, and health), and **scan the local network** to list Windows, Android, and iOS devices with their hostname, IP address, and MAC address.
 
 The information is presented in a horizontal, centered window with automatic height. The interface language follows the system: Spanish when Windows is set to Spanish, English otherwise.
 
@@ -64,7 +64,14 @@ It does not require an internet connection, does not send data, and only writes 
 - **Current charge** as a percentage.
 - Battery **health**: current capacity versus design capacity, in mWh.
 
-### 3.5 Interface and user experience
+### 3.5 Local network
+
+- **Scan network** button (on demand) that looks for devices on the local network.
+- Separate tables for **Windows**, **Android**, and **iOS** devices showing **hostname**, **IP address**, and **MAC address**.
+- Devices that do not match those categories (for example the router) are listed under **Other devices** when present.
+- The scan combines an ARP sweep, mDNS queries, TCP port probes, NetBIOS and reverse DNS lookups, and MAC vendor hints. It only runs when requested and only queries the local network.
+
+### 3.6 Interface and user experience
 
 - **Two-column layout**: controls on the left, computer information on the right.
 - Centered and grouped content with side margins.
@@ -72,7 +79,8 @@ It does not require an internet connection, does not send data, and only writes 
 - **Dynamic height:** the window grows or shrinks according to the content.
 - Custom icon embedded in the executable and the window.
 - Automatic language: **Spanish** / **English**.
-- Data refresh on startup and automatically every 5 minutes.
+- Data refresh on startup and automatically every 5 minutes (the network scan runs only when the button is clicked).
+- Local network section below the two columns with the scan button and the device tables.
 
 ---
 
@@ -135,6 +143,7 @@ The artifacts are created in `release\`.
 3. Select **Shut down the computer** or **Restart the computer**.
 4. Click **Schedule**.
 5. To abort, click **Cancel current operation** or check **Disable automatic shutdown**.
+6. Optional: click **Scan network** in the Local network section to list the Windows, Android, and iOS devices found on your local network.
 
 You can also cancel from a terminal:
 
@@ -148,7 +157,7 @@ shutdown /a
 
 - Double-check the time before scheduling a shutdown.
 - Save your work before using short delays.
-- Disk and battery data are obtained through Windows and PowerShell commands; RustTime does not send them to any server.
+- Disk and battery data are obtained through Windows and PowerShell commands; RustTime does not send them to any server. The network scan runs only when requested and only probes devices on the local network.
 - If you grant administrator permissions, do so only from the application's own **Restart as administrator** button.
 
 ---
@@ -161,6 +170,7 @@ shutdown /a
 | "No battery detected" on a laptop | RustTime follows Windows battery detection; check that the battery driver is installed correctly. |
 | The shutdown is not cancelled | Run `shutdown /a` as administrator. |
 | The interface appears in the wrong language | RustTime follows the Windows UI language, not the regional format. |
+| Device names or types in the local network list are unknown or wrong | Classification is heuristic (mDNS, ports, TTL, NetBIOS, MAC vendor). Phones with randomized MAC addresses or that block probes may show as *Unknown* or under **Other devices**. |
 | The installer does not open | Verify the file's SHA-256 hash against the one included in the release. |
 
 ---

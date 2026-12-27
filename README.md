@@ -5,7 +5,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue)
 ![Version](https://img.shields.io/badge/version-0.1.0-green)
 
-A Windows desktop application written in Rust that lets you schedule a **shutdown** or **restart**, cancel or disable that schedule, and inspect **computer**, **disk**, and **battery** information.
+A Windows desktop application written in Rust that lets you schedule a **shutdown** or **restart**, cancel or disable that schedule, inspect **computer**, **disk**, and **battery** information, and **scan your local network** to list Windows, Android, and iOS devices.
 
 ![RustTime in English](docs/Screenshot.png)
 
@@ -58,6 +58,13 @@ Get-FileHash .\RustTime-v0.1.0-setup.exe -Algorithm SHA256
 
 - **Consumed cycles** (from the `powercfg /batteryreport` XML report).
 - **Current charge** (%) and battery **health** (current capacity versus design capacity).
+
+### Local network
+
+- **Scan network** button (on demand) that looks for devices on the local network.
+- Shows separate tables for **Windows**, **Android**, and **iOS** devices, with **hostname**, **IP address**, and **MAC address**.
+- Detected devices that do not match those categories (for example the router) are listed under **Other devices** when present.
+- Discovery combines an ARP sweep, mDNS queries, TCP port probes, NetBIOS and reverse DNS name lookups, and MAC vendor hints. Classification is approximate.
 
 ### Interface
 
@@ -112,6 +119,7 @@ The compiled executable is written to `target\release\rusttime.exe` and the rele
 2. Select **Shut down** or **Restart**.
 3. Click **Schedule**.
 4. To abort, click **Cancel current operation** or check **Disable automatic shutdown**.
+5. Optional: in the Local network section click **Scan network** to list the Windows, Android, and iOS devices detected on your local network.
 
 You can also cancel from a terminal:
 
@@ -124,6 +132,7 @@ shutdown /a
 - **"Hours unavailable" or "Starts unavailable" for disks:** Windows restricts S.M.A.R.T. counters to elevated processes. Click **Restart as administrator** and accept the UAC prompt. RustTime reads power-on hours and power-cycle (start) count from `Get-PhysicalDisk`/`Get-Disk` reliability counters, falling back to raw ATA S.M.A.R.T. attributes 09 and 0C. Some NVMe drives, USB enclosures and RAID controllers do not expose these values at all; in that case only a vendor utility (for example CrystalDiskInfo or smartmontools) may show them.
 - **"No battery detected" on a laptop:** RustTime uses the Windows battery report; if your laptop has a battery but it is not detected, check that the battery driver is installed correctly.
 - **The shutdown is not cancelled:** check that no other schedule is active and run `shutdown /a` as administrator.
+- **Unknown device names or types in the local network list:** Windows, Android, and iOS devices are classified heuristically (mDNS services, open ports, ICMP TTL, NetBIOS and MAC vendor). Phones that randomize their MAC address or block probes may appear as *Unknown* or under **Other devices**; this is expected.
 - **Wrong language:** RustTime follows the Windows *user interface language* (`GetUserDefaultUILanguage`), not the regional format.
 
 ## Repository structure
@@ -133,7 +142,7 @@ design/       Project icons (Icon.ico, Icon.png, Icon.af)
 docs/         PRODUCT.md, RELEASE_NOTES.md, and Screenshot.png
 installer/    Inno Setup script for the installer
 scripts/      Script that builds the release artifacts
-src/          Rust source code (main.rs, sysinfo.rs, i18n.rs)
+src/          Rust source code (main.rs, sysinfo.rs, netscan.rs, i18n.rs) and the network scanner script (netscan.ps1)
 build.rs      Embeds Icon.ico as an executable resource
 release/      Generated artifacts (not versioned)
 ```
