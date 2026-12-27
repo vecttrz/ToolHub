@@ -645,7 +645,6 @@ impl eframe::App for ToolHubApp {
                     ui.vertical_centered(|ui| {
                     ui.add_space(6.0);
                     ui.heading(RichText::new("ToolHub").size(24.0).strong());
-                    ui.label(t.app_subtitle);
                     ui.add_space(10.0);
                 });
 

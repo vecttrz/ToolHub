@@ -31,7 +31,6 @@ impl Lang {
     pub fn texts(self) -> Texts {
         match self {
             Self::Spanish => Texts {
-                app_subtitle: "Apagado, reinicio e información del equipo",
                 hours_label: "Horas:",
                 minutes_label: "Minutos:",
                 shutdown_option: "Apagar el equipo",
@@ -105,7 +104,6 @@ impl Lang {
                 thousands_separator: '.',
             },
             Self::English => Texts {
-                app_subtitle: "Shutdown, restart and computer information",
                 hours_label: "Hours:",
                 minutes_label: "Minutes:",
                 shutdown_option: "Shut down the computer",
@@ -185,7 +183,6 @@ impl Lang {
 /// Visible interface strings.
 #[derive(Clone, Copy)]
 pub struct Texts {
-    pub app_subtitle: &'static str,
     pub hours_label: &'static str,
     pub minutes_label: &'static str,
     pub shutdown_option: &'static str,
