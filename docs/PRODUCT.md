@@ -14,7 +14,7 @@ ToolHub is a lightweight Windows desktop application that lets you **schedule a 
 
 The information is presented in a horizontal, centered window with automatic height. The interface language follows the system: Spanish when Windows is set to Spanish, English otherwise.
 
-![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/ToolHub/main/docs/Screenshot.png)
+![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/ToolHub/main/docs/ToolHub-preview.png)
 
 ---
 

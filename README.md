@@ -7,7 +7,7 @@
 
 A Windows desktop application written in Rust that lets you schedule a **shutdown** or **restart**, cancel or disable that schedule, inspect **computer**, **disk**, and **battery** information, and **scan your local network** to list Windows, Android, and iOS devices.
 
-![ToolHub in English](docs/Screenshot.png)
+![ToolHub in English](docs/ToolHub-preview.png)
 
 📄 **Product description and installation instructions:** [docs/PRODUCT.md](docs/PRODUCT.md)
 
@@ -139,7 +139,7 @@ shutdown /a
 
 ```text
 design/       Project icons (Icon.ico, Icon.png, Icon.af)
-docs/         PRODUCT.md, RELEASE_NOTES.md, and Screenshot.png
+docs/         PRODUCT.md, RELEASE_NOTES.md, and ToolHub-preview.png
 installer/    Inno Setup script for the installer
 scripts/      Script that builds the release artifacts
 src/          Rust source code (main.rs, sysinfo.rs, netscan.rs, i18n.rs) and the network scanner script (netscan.ps1)

@@ -2,7 +2,7 @@
 
 First public release of ToolHub.
 
-![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/ToolHub/main/docs/Screenshot.png)
+![ToolHub main window in English](https://raw.githubusercontent.com/vecttrz/ToolHub/main/docs/ToolHub-preview.png)
 
 📄 **Product description and installation instructions:** [docs/PRODUCT.md](https://github.com/vecttrz/ToolHub/blob/main/docs/PRODUCT.md) — also attached to this release.
 
